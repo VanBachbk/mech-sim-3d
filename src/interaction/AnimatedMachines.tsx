@@ -26,10 +26,14 @@ export interface MachineConfig {
 
 export const LAB_MACHINES: MachineConfig[] = rawMachines as MachineConfig[];
 
+const Z_AXIS = new THREE.Vector3(0, 0, 1);
+const STEER_QUAT = new THREE.Quaternion();
+
 interface JointRest {
   obj: THREE.Object3D;
   basePos: THREE.Vector3;
   baseRot: THREE.Euler;
+  baseQuat: THREE.Quaternion;
   baseScale: THREE.Vector3;
 }
 
@@ -40,6 +44,7 @@ function captureJoint(root: THREE.Object3D, name: string): JointRest | null {
     obj,
     basePos: obj.position.clone(),
     baseRot: obj.rotation.clone(),
+    baseQuat: obj.quaternion.clone(),
     baseScale: obj.scale.clone(),
   };
 }
@@ -59,7 +64,7 @@ function SingleAnimatedMachine({ config }: { config: MachineConfig }) {
 
     let loaded: THREE.Group | null = null;
     loader.load(
-      `${config.modelUrl}?v=4`,
+      `${config.modelUrl}?v=5`,
       (gltf) => {
         if (cancelled) return;
         loaded = gltf.scene;
@@ -76,7 +81,7 @@ function SingleAnimatedMachine({ config }: { config: MachineConfig }) {
           j.wheel = captureJoint(loaded, 'CKAS_Steering_Wheel');
           // Ensure steering wheel starts centered at 0 on startup
           if (j.wheel) {
-            j.wheel.obj.rotation.copy(j.wheel.baseRot);
+            j.wheel.obj.quaternion.copy(j.wheel.baseQuat);
           }
         } else if (config.id === 'nao_v6') {
           j.neck = captureJoint(loaded, 'ALD_Neck-1');
@@ -164,7 +169,8 @@ function SingleAnimatedMachine({ config }: { config: MachineConfig }) {
         j.shroud.obj.rotation.z = j.shroud.baseRot.z + pitch * 0.45 * b;
       }
       if (j.wheel) {
-        j.wheel.obj.rotation.x = j.wheel.baseRot.x + steer * b;
+        STEER_QUAT.setFromAxisAngle(Z_AXIS, steer * b);
+        j.wheel.obj.quaternion.copy(j.wheel.baseQuat).multiply(STEER_QUAT);
       }
     } else if (config.id === 'nao_v6') {
       if (j.neck) {
