@@ -154,7 +154,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     ckas: false,
     nao_v6: false,
     hexapod: false,
-    inmoov_arm: true,
+    inmoov_arm: false,
   },
   ckasMode: 'idle',
   nearestMachineId: null,
