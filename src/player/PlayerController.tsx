@@ -16,6 +16,8 @@ const DOOR_AUTO_CLOSE_SEC = 4.0;
 const FORWARD_VEC = new THREE.Vector3();
 const RIGHT_VEC = new THREE.Vector3();
 const DESIRED_VEL = new THREE.Vector3();
+const CAM_DIR = new THREE.Vector3();
+const TO_TARGET = new THREE.Vector3();
 const EULER = new THREE.Euler(0, 0, 0, 'YXZ');
 
 /**
@@ -284,28 +286,43 @@ export function PlayerController() {
     posRef.current.x = resolvedX;
     posRef.current.z = resolvedZ;
 
-    // Detect nearest interactive machine (CKAS, NAO, Hexapod, InMoov)
+    // Detect interactive machine ONLY when player is both within radius AND looking at it
+    CAM_DIR.set(0, 0, -1).applyQuaternion(camera.quaternion);
     let bestId: string | null = null;
-    let bestDist = Infinity;
+    let bestScore = -Infinity;
     for (let i = 0; i < LAB_MACHINES.length; i++) {
       const m = LAB_MACHINES[i];
       const d = Math.hypot(
         posRef.current.x - m.interactPos[0],
         posRef.current.z - m.interactPos[2]
       );
-      if (d <= m.interactRadius && d < bestDist) {
-        bestDist = d;
+      if (d > m.interactRadius) continue;
+      TO_TARGET.set(
+        m.interactPos[0] - camera.position.x,
+        m.interactPos[1] - camera.position.y,
+        m.interactPos[2] - camera.position.z
+      ).normalize();
+      const dot = CAM_DIR.dot(TO_TARGET);
+      // Require looking within ~30 deg cone of the object
+      if (dot >= 0.86 && dot > bestScore) {
+        bestScore = dot;
         bestId = m.id;
       }
     }
     storeState.setNearestMachineId(bestId);
 
-    // Auto-closing entrance door proximity & timer
+    // Auto-closing entrance door proximity (only show prompt when looking toward door)
     const doorDist = Math.hypot(
       posRef.current.x - DOOR_CENTER_X,
       posRef.current.z - DOOR_CENTER_Z
     );
-    storeState.setNearDoor(doorDist <= DOOR_INTERACT_DIST);
+    TO_TARGET.set(
+      DOOR_CENTER_X - camera.position.x,
+      1.1 - camera.position.y,
+      DOOR_CENTER_Z - camera.position.z
+    ).normalize();
+    const lookingAtDoor = CAM_DIR.dot(TO_TARGET) >= 0.8;
+    storeState.setNearDoor(doorDist <= DOOR_INTERACT_DIST && lookingAtDoor);
     if (storeState.doorOpen) {
       doorOpenTimerRef.current += dt;
       // Only auto-close when player is safely clear of the doorway swing plane (z < -0.45)
