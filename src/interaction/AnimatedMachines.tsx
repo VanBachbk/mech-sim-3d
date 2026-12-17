@@ -26,6 +26,10 @@ export interface MachineConfig {
 
 export const LAB_MACHINES: MachineConfig[] = rawMachines as MachineConfig[];
 
+const Y_AXIS = new THREE.Vector3(0, 1, 0);
+const Z_AXIS = new THREE.Vector3(0, 0, 1);
+const QUAT_TMP = new THREE.Quaternion();
+
 interface JointRest {
   obj: THREE.Object3D;
   basePos: THREE.Vector3;
@@ -205,11 +209,16 @@ function SingleAnimatedMachine({ config }: { config: MachineConfig }) {
       }
     } else if (config.id === 'inmoov_arm') {
       if (j.elbow) {
-        j.elbow.obj.rotation.x =
-          j.elbow.baseRot.x + (0.35 + Math.sin(t * 1.5) * 0.42) * b;
+        // Flex elbow forward along local Z axis only (0 -> +0.64 rad), never backward into bicep
+        const flexAngle = (0.32 - Math.cos(t * 1.5) * 0.32) * b;
+        QUAT_TMP.setFromAxisAngle(Z_AXIS, flexAngle);
+        j.elbow.obj.quaternion.copy(j.elbow.baseQuat).multiply(QUAT_TMP);
       }
       if (j.hand) {
-        j.hand.obj.rotation.y = j.hand.baseRot.y + Math.sin(t * 2.1) * 0.55 * b;
+        // Coaxial wrist pronation/supination along local Y axis (±25 deg)
+        const wristAngle = Math.sin(t * 2.1) * 0.45 * b;
+        QUAT_TMP.setFromAxisAngle(Y_AXIS, wristAngle);
+        j.hand.obj.quaternion.copy(j.hand.baseQuat).multiply(QUAT_TMP);
       }
     }
   });
