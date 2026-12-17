@@ -61,7 +61,7 @@ function SingleAnimatedMachine({ config }: { config: MachineConfig }) {
 
     let loaded: THREE.Group | null = null;
     loader.load(
-      `${config.modelUrl}?v=5`,
+      `${config.modelUrl}?v=6`,
       (gltf) => {
         if (cancelled) return;
         loaded = gltf.scene;
@@ -74,7 +74,7 @@ function SingleAnimatedMachine({ config }: { config: MachineConfig }) {
         const j: Record<string, JointRest | null> = {};
         if (config.id === 'ckas') {
           j.platform = captureJoint(loaded, 'CKAS_Motion_Platform');
-          j.shroud = captureJoint(loaded, 'CKAS_Shroud_Flex');
+          j.shroudTop = captureJoint(loaded, 'Shroud_Top');
           j.wheel = captureJoint(loaded, 'CKAS_Steering_Wheel');
           // Ensure steering wheel starts centered at 0 on startup
           if (j.wheel) {
@@ -142,14 +142,14 @@ function SingleAnimatedMachine({ config }: { config: MachineConfig }) {
       let pitch = 0;
 
       if (mode === 'heave') {
-        heave = Math.sin(t * 1.9) * 0.14;
+        heave = Math.sin(t * 1.8) * 0.085;
       } else if (mode === 'roll') {
-        roll = Math.sin(t * 1.7) * 0.17;
+        roll = Math.sin(t * 1.6) * 0.11;
       } else {
         // Full 6-DOF combined demo
-        heave = Math.sin(t * 1.35) * 0.11;
-        roll = Math.sin(t * 1.1) * 0.14;
-        pitch = Math.sin(t * 0.85) * 0.09;
+        heave = Math.sin(t * 1.35) * 0.075;
+        roll = Math.sin(t * 1.1) * 0.10;
+        pitch = Math.sin(t * 0.85) * 0.07;
       }
 
       if (j.platform) {
@@ -157,10 +157,10 @@ function SingleAnimatedMachine({ config }: { config: MachineConfig }) {
         j.platform.obj.rotation.x = j.platform.baseRot.x + roll * b;
         j.platform.obj.rotation.z = j.platform.baseRot.z + pitch * b;
       }
-      if (j.shroud) {
-        j.shroud.obj.scale.y = j.shroud.baseScale.y * (1 + heave * 1.6 * b);
-        j.shroud.obj.rotation.x = j.shroud.baseRot.x + roll * 0.45 * b;
-        j.shroud.obj.rotation.z = j.shroud.baseRot.z + pitch * 0.45 * b;
+      if (j.shroudTop) {
+        j.shroudTop.obj.position.y = j.shroudTop.basePos.y + heave * b;
+        j.shroudTop.obj.rotation.x = j.shroudTop.baseRot.x + roll * b;
+        j.shroudTop.obj.rotation.z = j.shroudTop.baseRot.z + pitch * b;
       }
       // Keep steering wheel rigidly fixed at 0° on its column with the motion platform
       if (j.wheel) {
