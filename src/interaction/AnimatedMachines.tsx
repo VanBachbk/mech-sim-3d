@@ -26,9 +26,6 @@ export interface MachineConfig {
 
 export const LAB_MACHINES: MachineConfig[] = rawMachines as MachineConfig[];
 
-const Z_AXIS = new THREE.Vector3(0, 0, 1);
-const STEER_QUAT = new THREE.Quaternion();
-
 interface JointRest {
   obj: THREE.Object3D;
   basePos: THREE.Vector3;
@@ -143,19 +140,16 @@ function SingleAnimatedMachine({ config }: { config: MachineConfig }) {
       let heave = 0;
       let roll = 0;
       let pitch = 0;
-      let steer = 0;
 
       if (mode === 'heave') {
         heave = Math.sin(t * 1.9) * 0.14;
       } else if (mode === 'roll') {
         roll = Math.sin(t * 1.7) * 0.17;
-        steer = Math.sin(t * 1.7) * 0.55;
       } else {
         // Full 6-DOF combined demo
         heave = Math.sin(t * 1.35) * 0.11;
         roll = Math.sin(t * 1.1) * 0.14;
         pitch = Math.sin(t * 0.85) * 0.09;
-        steer = Math.sin(t * 1.1) * 0.5;
       }
 
       if (j.platform) {
@@ -168,9 +162,9 @@ function SingleAnimatedMachine({ config }: { config: MachineConfig }) {
         j.shroud.obj.rotation.x = j.shroud.baseRot.x + roll * 0.45 * b;
         j.shroud.obj.rotation.z = j.shroud.baseRot.z + pitch * 0.45 * b;
       }
+      // Keep steering wheel rigidly fixed at 0° on its column with the motion platform
       if (j.wheel) {
-        STEER_QUAT.setFromAxisAngle(Z_AXIS, steer * b);
-        j.wheel.obj.quaternion.copy(j.wheel.baseQuat).multiply(STEER_QUAT);
+        j.wheel.obj.quaternion.copy(j.wheel.baseQuat);
       }
     } else if (config.id === 'nao_v6') {
       if (j.neck) {
