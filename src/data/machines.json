@@ -1,0 +1,126 @@
+[
+  {
+    "id": "ckas",
+    "modelUrl": "/models/ckas.glb",
+    "position": [9.0767, 0.0, -3.6481],
+    "rotationY": 4.1888,
+    "interactPos": [9.08, 1.0, -3.65],
+    "interactRadius": 3.2,
+    "type": "equipment",
+    "hasMotion": true,
+    "name": {
+      "vi": "Bệ mô phỏng lái xe 6-DOF CKAS",
+      "en": "CKAS 6-DOF Motion Driving Simulator"
+    },
+    "shortDesc": {
+      "vi": "Sàn chuyển động 6 bậc tự do (nâng/hạ, lắc trái/phải, nghiêng trước/sau) tích hợp vô lăng phản hồi lực.",
+      "en": "6-DOF Stewart motion platform (heave, roll, pitch) with force-feedback steering wheel."
+    },
+    "objective": {
+      "vi": "Tái tạo cảm giác gia tốc, vào cua, phanh gấp và rung động mặt đường trong môi trường mô phỏng lái xe thực tế ảo.",
+      "en": "Reproduce acceleration, cornering, braking, and road vibration cues in virtual driving simulation."
+    },
+    "principle": {
+      "vi": "Sử dụng 6 cơ cấu chấp hành tuyến tính (Stewart Platform) phối hợp động học ngược để điều khiển sàn trên nâng/hạ (Heave), lắc trái/phải (Roll) và nghiêng trước/sau (Pitch) trong khi đế dưới cố định trên sàn.",
+      "en": "Six coordinated linear actuators (Stewart Platform) use inverse kinematics to drive heave, roll, and pitch on the upper deck while the lower base remains anchored."
+    },
+    "components": {
+      "vi": ["Đế cố định 6-DOF", "Khung ghế đua SAAS", "Bộ vô lăng & bàn đạp Thrustmaster T-GT", "Nút dừng khẩn cấp E-Stop", "Cảm biến theo dõi VIVE Tracker"],
+      "en": ["6-DOF Static Base", "SAAS Racing Seat", "Thrustmaster T-GT Wheel & Pedals", "Emergency Stop Button", "VIVE Motion Tracker"]
+    },
+    "technologies": ["Stewart Platform 6-DOF", "Force Feedback", "CARLA / Unreal Engine", "VR Tracking"]
+  },
+  {
+    "id": "nao_v6",
+    "modelUrl": "/models/nao_v6.glb",
+    "position": [4.7416, 0.7424, -7.4945],
+    "rotationY": 4.6217,
+    "interactPos": [4.74, 1.05, -7.49],
+    "interactRadius": 2.3,
+    "type": "robot",
+    "hasMotion": true,
+    "name": {
+      "vi": "Robot hình người NAO V6",
+      "en": "NAO V6 Humanoid Robot"
+    },
+    "shortDesc": {
+      "vi": "Robot hình người 25 bậc tự do phục vụ nghiên cứu tương tác người–robot (HRI), thị giác máy tính và điều khiển cân bằng.",
+      "en": "25-DOF humanoid robot for Human-Robot Interaction (HRI), computer vision, and balance control research."
+    },
+    "objective": {
+      "vi": "Nghiên cứu lập trình hành vi tự chủ, nhận diện khuôn mặt/giọng nói và điều khiển động học chuỗi khớp trên robot hai chân.",
+      "en": "Research autonomous behavior programming, speech/vision recognition, and multi-joint kinematics on a bipedal robot."
+    },
+    "principle": {
+      "vi": "Hệ thống 25 động cơ servo tích hợp cảm biến góc khớp (MRE) và cảm biến quán tính IMU ở thân cho phép điều khiển đồng bộ đầu, vai, khuỷu tay, cổ tay và hai chân.",
+      "en": "25 servo actuators with magnetic rotary encoders (MRE) and a torso IMU coordinate head, shoulder, elbow, wrist, and leg joints."
+    },
+    "components": {
+      "vi": ["Cụm đầu tích hợp 2 camera & 4 micro", "25 khớp bậc tự do (Cổ, Vai, Khuỷu, Hông, Gối, Cổ chân)", "Bộ xử lý Intel Atom", "Cảm biến IMU & siêu âm"],
+      "en": ["Head with dual cameras & 4 mics", "25 DOF joints (Neck, Shoulders, Elbows, Legs)", "Intel Atom processor", "IMU & sonar sensors"]
+    },
+    "technologies": ["NAOqi / Python SDK", "ROS", "Inverse Kinematics", "Computer Vision"]
+  },
+  {
+    "id": "hexapod",
+    "modelUrl": "/models/hexapod.glb",
+    "position": [2.8412, 0.7398, -6.9343],
+    "rotationY": 2.4435,
+    "interactPos": [2.84, 0.88, -6.93],
+    "interactRadius": 2.3,
+    "type": "robot",
+    "hasMotion": true,
+    "name": {
+      "vi": "Robot nhện 6 chân Hexapod",
+      "en": "6-Legged Hexapod Robot"
+    },
+    "shortDesc": {
+      "vi": "Robot đi bộ 6 chân (18 bậc tự do, 3 khớp Coxa–Femur–Tibia mỗi chân) có độ ổn định tĩnh cao trên địa hình gồ ghề.",
+      "en": "18-DOF six-legged walking robot (Coxa–Femur–Tibia per leg) with high static stability on rough terrain."
+    },
+    "objective": {
+      "vi": "Phát triển thuật toán tạo dáng đi (Tripod/Wave Gait) và động học ngược 3 bậc tự do cho từng chân robot.",
+      "en": "Develop tripod/wave gait generators and 3-DOF inverse kinematics for multi-legged locomotion."
+    },
+    "principle": {
+      "vi": "Áp dụng dáng đi kiềng 3 chân (Tripod Gait): nhóm chân (1, 3, 5) và (2, 4, 6) luân phiên nhấc Femur, xoay Coxa tiến lên và đặt Tibia xuống mặt phẳng để luôn giữ 3 điểm tựa ổn định.",
+      "en": "Uses a tripod gait where legs (1, 3, 5) and (2, 4, 6) alternate lifting the femur, swinging the coxa forward, and planting the tibia while keeping 3 legs grounded."
+    },
+    "components": {
+      "vi": ["Khung thân lục giác", "6 chân × 3 khớp (Coxa, Femur, Tibia)", "18 động cơ servo QYRC", "Đế cao su chống trượt"],
+      "en": ["Hexagonal chassis", "6 legs × 3 joints (Coxa, Femur, Tibia)", "18 QYRC servo actuators", "Anti-slip rubber feet"]
+    },
+    "technologies": ["Tripod Gait", "3-DOF Leg IK", "PWM Servo Control", "Embedded C++/ROS"]
+  },
+  {
+    "id": "inmoov_arm",
+    "modelUrl": "/models/inmoov_arm.glb",
+    "position": [5.7143, 0.0, -0.5497],
+    "rotationY": 0.0,
+    "interactPos": [5.63, 0.55, -0.55],
+    "interactRadius": 2.3,
+    "type": "robot",
+    "hasMotion": true,
+    "name": {
+      "vi": "Cánh tay robot InMoov",
+      "en": "InMoov Robotic Arm"
+    },
+    "shortDesc": {
+      "vi": "Cánh tay robot in 3D mã nguồn mở có khớp khuỷu tay và cổ tay linh hoạt phục vụ nghiên cứu điều khiển mô phỏng sinh học.",
+      "en": "Open-source 3D-printed anthropomorphic robotic arm with articulated elbow and wrist for biomimetic control."
+    },
+    "objective": {
+      "vi": "Nghiên cứu kết cấu truyền động dây cáp/bánh răng, điều khiển khớp khuỷu–cổ tay và tương tác cầm nắm vật thể.",
+      "en": "Study tendon/gear transmission, elbow-wrist actuation, and anthropomorphic manipulation."
+    },
+    "principle": {
+      "vi": "Động cơ servo kết hợp bộ truyền bánh răng ở bắp tay dẫn động khớp khuỷu (Elbow Pivot) gập/duỗi và khớp cổ tay (Hand Pivot) xoay mượt mà.",
+      "en": "Servo actuators coupled with bicep gear trains drive elbow flexion/extension and wrist rotation."
+    },
+    "components": {
+      "vi": ["Khung đế nhôm định hình", "Cụm bắp tay & bánh răng khuỷu", "Cẳng tay & cổ tay xoay", "Bàn tay in 3D"],
+      "en": ["Aluminum extrusion stand", "Bicep & elbow gear assembly", "Forearm & rotating wrist", "3D-printed hand"]
+    },
+    "technologies": ["3D Printing (FDM)", "Arduino / ROS", "Biomimetic Actuation", "Servo Control"]
+  }
+]

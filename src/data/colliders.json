@@ -1,0 +1,806 @@
+{
+  "version": 1,
+  "bounds": {
+    "minX": 0.08,
+    "maxX": 11.85,
+    "minZ": -9.75,
+    "maxZ": -0.1
+  },
+  "colliders": [
+    {
+      "id": "wall_south_left",
+      "label": "Tuong_Nam_Trai",
+      "category": "wall",
+      "min": [
+        -0.2,
+        0.0,
+        -0.1
+      ],
+      "max": [
+        7.22,
+        3.2,
+        0.2
+      ]
+    },
+    {
+      "id": "wall_south_right",
+      "label": "Tuong_Nam_Phai",
+      "category": "wall",
+      "min": [
+        8.6,
+        0.0,
+        -0.1
+      ],
+      "max": [
+        12.0,
+        3.2,
+        0.2
+      ]
+    },
+    {
+      "id": "entrance_door",
+      "label": "Cua_Ra_Vao_Tu_Dong",
+      "category": "wall",
+      "min": [
+        7.22,
+        0.0,
+        -0.1
+      ],
+      "max": [
+        8.6,
+        2.2,
+        0.15
+      ]
+    },
+    {
+      "id": "wall_north",
+      "label": "Tuong_Bac",
+      "category": "wall",
+      "min": [
+        -0.2,
+        0.0,
+        -9.95
+      ],
+      "max": [
+        12.0,
+        3.2,
+        -9.75
+      ]
+    },
+    {
+      "id": "wall_west",
+      "label": "Tuong_Tay",
+      "category": "wall",
+      "min": [
+        -0.2,
+        0.0,
+        -9.95
+      ],
+      "max": [
+        0.08,
+        3.2,
+        0.1
+      ]
+    },
+    {
+      "id": "wall_east",
+      "label": "Tuong_Dong",
+      "category": "wall",
+      "min": [
+        11.85,
+        0.0,
+        -9.95
+      ],
+      "max": [
+        12.1,
+        3.2,
+        0.1
+      ]
+    },
+    {
+      "id": "ban_cnc",
+      "label": "Ban_CNC",
+      "category": "furniture",
+      "min": [
+        9.104,
+        0.0,
+        -8.45
+      ],
+      "max": [
+        9.813,
+        0.79,
+        -7.507
+      ]
+    },
+    {
+      "id": "ckas_sim_racing",
+      "label": "CKAS_Sim_Racing",
+      "category": "furniture",
+      "min": [
+        7.265,
+        0.0,
+        -5.486
+      ],
+      "max": [
+        10.888,
+        1.719,
+        -1.81
+      ]
+    },
+    {
+      "id": "cot_goc_loi_dongnam",
+      "label": "Cot_Goc_Loi_DongNam",
+      "category": "column",
+      "min": [
+        8.99,
+        0.0,
+        -0.835
+      ],
+      "max": [
+        10.97,
+        3.2,
+        -0.075
+      ]
+    },
+    {
+      "id": "cot_goc_loi_taybac",
+      "label": "Cot_Goc_Loi_TayBac",
+      "category": "column",
+      "min": [
+        0.0,
+        0.0,
+        -9.8
+      ],
+      "max": [
+        0.92,
+        3.2,
+        -8.88
+      ]
+    },
+    {
+      "id": "cot_goc_loi_taybac_001",
+      "label": "Cot_Goc_Loi_TayBac.001",
+      "category": "column",
+      "min": [
+        9.04,
+        0.0,
+        -9.8
+      ],
+      "max": [
+        9.87,
+        3.2,
+        -8.88
+      ]
+    },
+    {
+      "id": "cot_goc_loi_taynam",
+      "label": "Cot_Goc_Loi_TayNam",
+      "category": "column",
+      "min": [
+        0.0,
+        0.0,
+        -0.845
+      ],
+      "max": [
+        1.0,
+        3.2,
+        -0.075
+      ]
+    },
+    {
+      "id": "de",
+      "label": "De",
+      "category": "furniture",
+      "min": [
+        2.544,
+        0.0,
+        -2.472
+      ],
+      "max": [
+        4.387,
+        1.199,
+        -0.144
+      ]
+    },
+    {
+      "id": "desk_01",
+      "label": "Desk_01",
+      "category": "furniture",
+      "min": [
+        2.745,
+        0.0,
+        -8.086
+      ],
+      "max": [
+        4.345,
+        0.74,
+        -7.286
+      ]
+    },
+    {
+      "id": "desk_02",
+      "label": "Desk_02",
+      "category": "furniture",
+      "min": [
+        4.308,
+        0.0,
+        -8.885
+      ],
+      "max": [
+        5.108,
+        0.74,
+        -7.285
+      ]
+    },
+    {
+      "id": "desk_03",
+      "label": "Desk_03",
+      "category": "furniture",
+      "min": [
+        6.627,
+        0.0,
+        -8.399
+      ],
+      "max": [
+        7.427,
+        0.74,
+        -6.799
+      ]
+    },
+    {
+      "id": "desk_04",
+      "label": "Desk_04",
+      "category": "furniture",
+      "min": [
+        7.41,
+        0.0,
+        -8.389
+      ],
+      "max": [
+        9.01,
+        0.74,
+        -7.589
+      ]
+    },
+    {
+      "id": "desk_05",
+      "label": "Desk_05",
+      "category": "furniture",
+      "min": [
+        1.181,
+        0.0,
+        -8.09
+      ],
+      "max": [
+        2.781,
+        0.74,
+        -7.29
+      ]
+    },
+    {
+      "id": "desk_06",
+      "label": "Desk_06",
+      "category": "furniture",
+      "min": [
+        2.327,
+        0.0,
+        -5.691
+      ],
+      "max": [
+        3.127,
+        0.74,
+        -4.091
+      ]
+    },
+    {
+      "id": "desk_07",
+      "label": "Desk_07",
+      "category": "furniture",
+      "min": [
+        7.409,
+        0.0,
+        -7.601
+      ],
+      "max": [
+        9.009,
+        0.74,
+        -6.801
+      ]
+    },
+    {
+      "id": "desk_08",
+      "label": "Desk_08",
+      "category": "furniture",
+      "min": [
+        9.912,
+        0.0,
+        -8.385
+      ],
+      "max": [
+        11.512,
+        0.74,
+        -7.585
+      ]
+    },
+    {
+      "id": "desk_09",
+      "label": "Desk_09",
+      "category": "furniture",
+      "min": [
+        2.331,
+        0.0,
+        -7.288
+      ],
+      "max": [
+        3.131,
+        0.74,
+        -5.688
+      ]
+    },
+    {
+      "id": "desk_10",
+      "label": "Desk_10",
+      "category": "furniture",
+      "min": [
+        1.805,
+        0.0,
+        -2.665
+      ],
+      "max": [
+        2.605,
+        0.74,
+        -1.065
+      ]
+    },
+    {
+      "id": "desk_11",
+      "label": "Desk_11",
+      "category": "furniture",
+      "min": [
+        10.283,
+        0.0,
+        -7.58
+      ],
+      "max": [
+        11.083,
+        0.74,
+        -5.98
+      ]
+    },
+    {
+      "id": "doraemon",
+      "label": "Doraemon",
+      "category": "furniture",
+      "min": [
+        2.648,
+        0.74,
+        -5.806
+      ],
+      "max": [
+        2.963,
+        1.31,
+        -5.412
+      ]
+    },
+    {
+      "id": "hexapod",
+      "label": "Hexapod",
+      "category": "furniture",
+      "min": [
+        2.537,
+        0.74,
+        -7.237
+      ],
+      "max": [
+        3.146,
+        0.953,
+        -6.632
+      ]
+    },
+    {
+      "id": "inmoov_right_arm",
+      "label": "InMoov_Right_Arm",
+      "category": "furniture",
+      "min": [
+        5.373,
+        0.0,
+        -0.73
+      ],
+      "max": [
+        5.88,
+        0.888,
+        -0.37
+      ]
+    },
+    {
+      "id": "lab_table_se",
+      "label": "Lab_Table_SE",
+      "category": "furniture",
+      "min": [
+        10.25,
+        0.012,
+        -2.481
+      ],
+      "max": [
+        11.62,
+        0.631,
+        -1.883
+      ]
+    },
+    {
+      "id": "maybanbong2",
+      "label": "MayBanBong2",
+      "category": "furniture",
+      "min": [
+        7.441,
+        0.74,
+        -7.405
+      ],
+      "max": [
+        7.839,
+        1.761,
+        -6.863
+      ]
+    },
+    {
+      "id": "maydocmach",
+      "label": "MayDocMach",
+      "category": "furniture",
+      "min": [
+        6.722,
+        0.74,
+        -7.318
+      ],
+      "max": [
+        7.242,
+        1.29,
+        -6.874
+      ]
+    },
+    {
+      "id": "maykhacgo",
+      "label": "MayKhacGo",
+      "category": "furniture",
+      "min": [
+        2.547,
+        0.742,
+        -4.885
+      ],
+      "max": [
+        3.028,
+        1.182,
+        -4.224
+      ]
+    },
+    {
+      "id": "mophonglai",
+      "label": "MoPhongLai",
+      "category": "furniture",
+      "min": [
+        4.895,
+        0.0,
+        -2.954
+      ],
+      "max": [
+        5.877,
+        1.392,
+        -0.98
+      ]
+    },
+    {
+      "id": "modesty_panel",
+      "label": "Modesty_Panel",
+      "category": "furniture",
+      "min": [
+        10.205,
+        0.256,
+        -2.455
+      ],
+      "max": [
+        11.665,
+        0.544,
+        -2.37
+      ]
+    },
+    {
+      "id": "nao_v6",
+      "label": "NAO_V6",
+      "category": "furniture",
+      "min": [
+        4.583,
+        0.742,
+        -7.608
+      ],
+      "max": [
+        4.901,
+        1.319,
+        -7.381
+      ]
+    },
+    {
+      "id": "office_chair_01",
+      "label": "Office_Chair_01",
+      "category": "furniture",
+      "min": [
+        2.087,
+        0.001,
+        -5.196
+      ],
+      "max": [
+        2.622,
+        0.9,
+        -4.597
+      ]
+    },
+    {
+      "id": "office_chair_02",
+      "label": "Office_Chair_02",
+      "category": "furniture",
+      "min": [
+        2.126,
+        0.001,
+        -6.874
+      ],
+      "max": [
+        2.661,
+        0.9,
+        -6.276
+      ]
+    },
+    {
+      "id": "office_chair_03",
+      "label": "Office_Chair_03",
+      "category": "furniture",
+      "min": [
+        3.326,
+        0.001,
+        -8.578
+      ],
+      "max": [
+        3.923,
+        0.9,
+        -8.044
+      ]
+    },
+    {
+      "id": "office_chair_04",
+      "label": "Office_Chair_04",
+      "category": "furniture",
+      "min": [
+        2.252,
+        0.001,
+        -8.534
+      ],
+      "max": [
+        2.851,
+        0.9,
+        -7.997
+      ]
+    },
+    {
+      "id": "office_chair_05",
+      "label": "Office_Chair_05",
+      "category": "furniture",
+      "min": [
+        10.424,
+        0.001,
+        -8.632
+      ],
+      "max": [
+        11.022,
+        0.9,
+        -8.098
+      ]
+    },
+    {
+      "id": "office_chair_06",
+      "label": "Office_Chair_06",
+      "category": "furniture",
+      "min": [
+        10.785,
+        0.001,
+        -7.081
+      ],
+      "max": [
+        11.324,
+        0.9,
+        -6.479
+      ]
+    },
+    {
+      "id": "sofa",
+      "label": "Sofa",
+      "category": "furniture",
+      "min": [
+        9.904,
+        0.0,
+        -1.729
+      ],
+      "max": [
+        11.844,
+        0.828,
+        -0.842
+      ]
+    },
+    {
+      "id": "tv_stand",
+      "label": "TV_Stand",
+      "category": "furniture",
+      "min": [
+        8.19,
+        0.0,
+        -6.023
+      ],
+      "max": [
+        9.87,
+        1.906,
+        -5.294
+      ]
+    },
+    {
+      "id": "tabletop_wood_surface",
+      "label": "Tabletop_Wood_Surface",
+      "category": "furniture",
+      "min": [
+        10.025,
+        0.705,
+        -2.732
+      ],
+      "max": [
+        11.845,
+        0.73,
+        -1.832
+      ]
+    },
+    {
+      "id": "tu_keo_00_cab",
+      "label": "Tu_Keo_00_Cab",
+      "category": "furniture",
+      "min": [
+        1.006,
+        0.0,
+        -0.528
+      ],
+      "max": [
+        1.922,
+        1.83,
+        -0.076
+      ]
+    },
+    {
+      "id": "tu_keo_02",
+      "label": "Tu_Keo_02",
+      "category": "furniture",
+      "min": [
+        3.601,
+        0.0,
+        -0.531
+      ],
+      "max": [
+        4.518,
+        1.83,
+        -0.072
+      ]
+    },
+    {
+      "id": "tu_keo_03",
+      "label": "Tu_Keo_03",
+      "category": "furniture",
+      "min": [
+        0.003,
+        0.0,
+        -4.365
+      ],
+      "max": [
+        0.46,
+        1.83,
+        -3.449
+      ]
+    },
+    {
+      "id": "tu_keo_04",
+      "label": "Tu_Keo_04",
+      "category": "furniture",
+      "min": [
+        0.007,
+        0.0,
+        -6.156
+      ],
+      "max": [
+        0.464,
+        1.83,
+        -5.24
+      ]
+    },
+    {
+      "id": "tu_keo_05",
+      "label": "Tu_Keo_05",
+      "category": "furniture",
+      "min": [
+        3.291,
+        0.0,
+        -9.792
+      ],
+      "max": [
+        4.206,
+        1.83,
+        -9.336
+      ]
+    },
+    {
+      "id": "under_table_beam_front",
+      "label": "Under_Table_Beam_Front",
+      "category": "furniture",
+      "min": [
+        10.275,
+        0.673,
+        -2.362
+      ],
+      "max": [
+        11.595,
+        0.697,
+        -2.322
+      ]
+    },
+    {
+      "id": "under_table_beam_rear",
+      "label": "Under_Table_Beam_Rear",
+      "category": "furniture",
+      "min": [
+        10.275,
+        0.673,
+        -2.122
+      ],
+      "max": [
+        11.595,
+        0.697,
+        -2.082
+      ]
+    },
+    {
+      "id": "upper_leg_bracket_l",
+      "label": "Upper_Leg_Bracket_L",
+      "category": "furniture",
+      "min": [
+        10.264,
+        0.625,
+        -2.432
+      ],
+      "max": [
+        10.306,
+        0.705,
+        -1.932
+      ]
+    },
+    {
+      "id": "upper_leg_bracket_r",
+      "label": "Upper_Leg_Bracket_R",
+      "category": "furniture",
+      "min": [
+        11.564,
+        0.625,
+        -2.432
+      ],
+      "max": [
+        11.606,
+        0.705,
+        -1.932
+      ]
+    },
+    {
+      "id": "xe",
+      "label": "Xe",
+      "category": "furniture",
+      "min": [
+        1.214,
+        0.0,
+        -3.701
+      ],
+      "max": [
+        2.883,
+        1.546,
+        -2.887
+      ]
+    }
+  ]
+}
