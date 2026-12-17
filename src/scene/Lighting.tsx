@@ -1,22 +1,45 @@
+import { useEffect } from 'react';
+import { useThree } from '@react-three/fiber';
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { APP_CONFIG } from '../config/appConfig';
 import { useAppStore } from '../store/useAppStore';
 
 /**
- * Balanced academic laboratory lighting.
- * Keeps original model materials/colors intact without harsh shadows or over-saturation.
+ * Balanced academic laboratory lighting + procedural RoomEnvironment IBL.
+ * RoomEnvironment provides realistic reflections for metallic surfaces
+ * (aluminum cabinets, De stand, CKAS stainless frame, NAO joints) without external HDRI downloads.
  */
 export function Lighting() {
+  const { gl, scene } = useThree();
   const quality = useAppStore((s) => s.settings.quality);
   const preset = APP_CONFIG.qualityPresets[quality];
+
+  useEffect(() => {
+    const pmrem = new THREE.PMREMGenerator(gl);
+    pmrem.compileEquirectangularShader();
+    const roomEnv = new RoomEnvironment();
+    const envRT = pmrem.fromScene(roomEnv, 0.04);
+    scene.environment = envRT.texture;
+    roomEnv.dispose();
+    pmrem.dispose();
+
+    return () => {
+      scene.environment = null;
+      envRT.dispose();
+    };
+  }, [gl, scene]);
+
+  useEffect(() => {
+    scene.environmentIntensity = preset.envIntensity;
+  }, [scene, preset.envIntensity]);
 
   return (
     <>
       <color attach="background" args={['#11161d']} />
-      {/* Soft ambient + hemisphere fill simulating bright ceiling LED panels */}
-      <hemisphereLight args={['#f4f7fb', '#3b424c', 1.15]} />
+      <hemisphereLight args={['#f4f7fb', '#475569', 1.2]} />
       <ambientLight intensity={0.35} />
 
-      {/* Main overhead key light */}
       <directionalLight
         position={[6, 6.5, -5]}
         intensity={1.1}
@@ -31,9 +54,8 @@ export function Lighting() {
         shadow-bias={-0.0004}
       />
 
-      {/* Secondary fill from north/west windows */}
       <directionalLight position={[-3, 3.5, -8]} intensity={0.55} color="#dbeafe" />
-      <directionalLight position={[14, 3.0, -2]} intensity={0.4} color="#f1f5f9" />
+      <directionalLight position={[14, 3.0, -2]} intensity={0.45} color="#f1f5f9" />
     </>
   );
 }

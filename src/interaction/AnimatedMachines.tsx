@@ -61,7 +61,7 @@ function SingleAnimatedMachine({ config }: { config: MachineConfig }) {
 
     let loaded: THREE.Group | null = null;
     loader.load(
-      `${config.modelUrl}?v=6`,
+      `${config.modelUrl}?v=7`,
       (gltf) => {
         if (cancelled) return;
         loaded = gltf.scene;
